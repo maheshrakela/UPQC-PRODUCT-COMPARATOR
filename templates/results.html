@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPQC - Results for {{ query }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Results for: "{{ query }}"</h1>
+    <p>Sorted by: {{ 'Rating' if sort_type == 'rating' else 'Price' }}</p>
+
+</table>
+    <table class="results">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Price</th>
+          <th>Rating</th>
+          <th>Source</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>{{ p.title }}</td>
+          <td>{{ p.price or 'N/A' }}</td>
+          <td>{{ p.rating or 'N/A' }}</td>
+          <td>{{ p.source }}</td>
+          <td>{% if p.link %}<a href="{{ p.link }}" target="_blank">Open</a>{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p><a href="/">← New search</a></p>
+  </main>
+</body>
+</html>

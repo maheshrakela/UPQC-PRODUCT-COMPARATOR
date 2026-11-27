@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPQC - Home</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Universal Product Price & Quality Comparator (UPQC)</h1>
+{% if amazon %}
+<h2>Amazon Results</h2>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Rating</th>
+        <th>Link</th>
+    </tr>
+
+    {% for item in amazon %}
+    <tr>
+        <td>{{ item.title }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.rating }}</td>
+        <td>
+            <a href="{{ item.link }}" target="_blank">View</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+ <form method="POST" action="/search">
+    <input type="text" name="product" placeholder="Enter product name" required>
+    <button type="submit">Search</button>
+</form>
+
+    <p class="note">This is a demo scraper for learning. Live sites may block scraping.</p>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
